@@ -1,0 +1,61 @@
+/* The page is the stacking context. All drafting layers sit below the content. */
+body{isolation:isolate}
+.sheet,.draft,body::after{pointer-events:none;user-select:none;z-index:-1}
+.sheet{position:fixed;inset:-168px 0;z-index:-3;--pitch:160px;will-change:transform}
+.sheet::before{content:"";position:absolute;inset:0;background:var(--grid);mask:url(grid.svg) 0 0/var(--pitch) repeat}
+body::after{inset:-12px;opacity:var(--grain);z-index:-2}
+.draft{position:absolute;inset:0;overflow:hidden;color:var(--ink);contain:strict}
+.draft>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1}
+.draft .wire{opacity:var(--trace-opacity);stroke-dasharray:1}
+.draft .datum{opacity:var(--datum)}
+.draft .node{fill:var(--bg);opacity:var(--node)}
+.draft .pulse{fill:var(--red);stroke:none;opacity:.68;offset-rotate:0deg}
+.draft .notation{font:10px var(--mono);letter-spacing:.12em;fill:currentColor;stroke:none;opacity:calc(var(--note,1)*var(--annotation))}
+.draft .mark{opacity:calc(var(--mark,1)*var(--registration))}
+.draft .ghost{position:absolute;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--outline);
+ font:bold min(17vw,275px)/1 var(--mono);letter-spacing:-.075em;transform:translate3d(0,var(--shift,0),0);opacity:var(--show,1)}
+#top .ghost{left:4%;top:5%;font-size:min(15vw,24vh)}
+#about .ghost{left:-3%;bottom:2%}
+#work .ghost{right:-2%;top:1%;font-size:14vw}
+#skills .ghost{right:2%;bottom:2%;font-size:12vw}
+#path .ghost{left:1%;bottom:15%;font-size:13vw}
+#records .ghost{left:-3%;bottom:5%;font-size:10vw}
+#contact .ghost{left:2%;bottom:0}
+#skills .draft{background:linear-gradient(90deg,var(--fine-grid) 1px,transparent 1px),linear-gradient(var(--fine-grid) 1px,transparent 1px);background-size:20px 20px}
+@media(prefers-reduced-motion:no-preference){
+ .sheet{animation:paper 1.6s ease-out both}
+ body::after{animation:tooth 21s ease-in-out infinite alternate}
+ .draft .pulse{animation:signal var(--speed) linear infinite;animation-delay:var(--start)}
+ .draft .wire{stroke-dashoffset:var(--undrawn,0)}
+ .draft .signal{opacity:var(--note,1)}
+ #top .signal{animation:paper 1s .65s both}
+ #top .wire{animation:etch 2.25s cubic-bezier(.25,.65,.3,1) both}
+ #top .notation,#top .mark,#top .ghost{animation:paper 1.5s .38s both}
+ #top .notation{animation-delay:.85s}
+ #top .screen{animation:ignite .82s cubic-bezier(.2,.7,.2,1) both}
+ #top .crt .screen{animation-delay:.15s}
+ #top .screen:focus-within{animation:none}
+ .draft:not(.active) .pulse,.asleep .pulse,.asleep::after,.asleep .cur{animation-play-state:paused}
+}
+@keyframes paper{from{opacity:0}}
+@keyframes etch{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes signal{from{offset-distance:0%;opacity:0}6%,94%{opacity:var(--signal-opacity)}to{offset-distance:100%;opacity:0}}
+@keyframes tooth{to{transform:translate3d(8px,-6px,0);opacity:var(--grain-high)}}
+@keyframes ignite{
+ 0%{clip-path:inset(50% 49%);opacity:0}
+ 23%{clip-path:inset(49.7% 12%);background:#ddd;opacity:.85}
+ 36%{clip-path:inset(49% 2%);background:#777}
+ 70%{clip-path:inset(0);background:#232323}
+ 100%{clip-path:inset(0);opacity:1}
+}
+@media(max-width:700px){
+ .draft .ghost,#top .ghost{font-size:21vw;-webkit-text-stroke-color:var(--outline-small)}
+ #top .ghost{top:6%}
+ .draft .notation{font-size:8px}
+ .sheet{--pitch:128px}
+ body::after{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .sheet{will-change:auto}
+ .draft .pulse{display:none}
+}

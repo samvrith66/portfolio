@@ -1,0 +1,85 @@
+/* Paper, hardware, then the drafting layers. */
+:root{
+ color-scheme:light;
+ --bg:#eaeaea;--ink:#202020;--muted:#595959;--red:#b5222b;
+ --line:#20202066;--hairline:#20202029;--hover:#fff;
+ --action:#b5222b;--action-hover:#921821;
+ --case:#202020;--display:#eaeaea;--screen:#161616;--rim:var(--bg);
+ --key:#303030;--keyline:#666;--bevel:#555;--hover-knob:#333;
+ --grid:#202020;--fine-grid:#20202006;
+ --outline:#20202020;--outline-small:#20202017;
+ --trace-opacity:.145;--datum:.18;--node:.42;--registration:.32;--annotation:.46;
+ --grain:.035;--grain-high:.046;--signal-opacity:.67;
+ --switch-bed:#d8d8d7;--switch-handle:#303032;
+}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#15181b;--ink:#edece7;--muted:#b2b8bb;--red:#ff7378;
+ --line:#a9b7bf63;--hairline:#c2d0da30;--hover:#373e44;
+ --action:#ba303a;--action-hover:#d03843;
+ --case:#282e33;--display:#f2f0e9;--screen:#0d1012;--rim:#1d2226;
+ --key:#353d43;--keyline:#66727a;--bevel:#626e75;--hover-knob:#41494f;
+ --grid:#b6c7d5;--fine-grid:#b4cde508;
+ --outline:#c3d3e01e;--outline-small:#c3d3e016;
+ --trace-opacity:.18;--datum:.23;--node:.52;--registration:.38;--annotation:.57;
+ --grain:.047;--grain-high:.058;--signal-opacity:.88;
+ --switch-bed:#0e1114;--switch-handle:#ac3039;
+}
+html{background-color:var(--bg)}
+.nav{align-items:center;padding-block:8px}
+.nav nav{margin-left:auto}
+#theme-switch{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;justify-items:center;flex:none;width:56px;height:34px;
+ border:0;background:none;padding:0 3px;touch-action:manipulation
+}
+#theme-switch::before,#theme-switch::after{
+ content:"";position:absolute;z-index:-1;border-radius:5px
+}
+#theme-switch::before{
+ inset:3px 0;background:var(--switch-bed);border:1px solid var(--line);
+ box-shadow:inset 0 2px 3px #0002,0 1px #ffffff20
+}
+#theme-switch::after{
+ left:4px;top:6px;width:23px;height:22px;background:var(--switch-handle);
+ box-shadow:inset 0 1px #ffffff36,0 1px 2px #0005;border-radius:3px
+}
+#theme-switch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#theme-switch[aria-checked="true"]::after{transform:translateX(25px)}
+#theme-switch[aria-checked="false"] svg:first-child,#theme-switch[aria-checked="true"] svg:last-child{color:#fff}
+#theme-switch:hover::before{border-color:var(--red)}
+#theme-switch:active::after{scale:.91}
+@media(max-width:860px){
+ .nav{grid-template-columns:1fr auto;gap:1px 10px;padding-block:3px 7px}
+ .nav nav{grid-column:1/-1;grid-row:2;margin:0}
+ #theme-switch{grid-area:1/2}
+}
+@media(max-width:390px){
+ .nav{padding-block:1px 5px}
+}
+[data-theme="dark"] .spec img{filter:brightness(0) invert(.94)}
+[data-theme="dark"] .board,[data-theme="dark"] .prev,[data-theme="dark"] .term{
+ box-shadow:inset 0 1px #ffffff24,0 0 0 8px var(--rim),0 0 0 9px var(--line),0 24px 36px -22px #000b
+}
+[data-theme="dark"] .crt{box-shadow:inset 0 0 0 2px var(--bevel),0 0 0 8px var(--rim),0 0 0 9px var(--line),0 22px 36px -20px #000b}
+[data-theme="dark"] .board button{box-shadow:inset 0 1px #ffffff12,0 3px #0b0e10}
+[data-theme="dark"] .screw i{background-color:var(--rim);border-color:var(--bevel);box-shadow:inset 0 1px #ffffff20,0 2px 4px #0006}
+[data-theme="dark"] .screw:hover i{background-color:var(--hover);border-color:var(--red)}
+[data-theme="dark"] .term a{border-color:var(--keyline)}
+[data-theme="dark"] #kn circle:first-child{stroke:var(--bevel)}
+[data-theme="dark"] .tags li{border-color:var(--keyline)}
+[data-theme="dark"] .lbl{opacity:.82}
+[data-theme="dark"] #pv.single button:focus-visible{outline-color:var(--red);outline-offset:-2px}
+@media(prefers-reduced-motion:no-preference){
+ :root{--finish:background-color .38s ease,color .34s ease,border-color .36s ease,box-shadow .38s ease}
+ html,body,.nav,.board,.crt,.screen,.prev,.term,#pv,.tags li,details,dt,dd,.ledger li,.ledger small,.draft,.red,.rail,.rail i,.spec h3 span,.nav>a::before,.ledger h3::before,.sheet::before,#theme-switch::before,#theme-switch svg{transition:var(--finish)}
+ .draft .ghost{transition:-webkit-text-stroke-color .4s}
+ .draft .wire,.draft .datum{transition:opacity .38s}
+ .draft .node,.draft .pulse,#kn circle{transition:fill .35s,stroke .35s}
+ .spec img{transition:filter .34s}
+ .info a{transition:var(--finish)}
+ #theme-switch::after{transition:transform .36s cubic-bezier(.26,1.3,.44,1),scale .14s,background-color .3s}
+}
+@media(forced-colors:active){
+ #theme-switch::after{border:2px solid ButtonText}
+}

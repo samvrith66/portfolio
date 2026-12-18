@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+// Apply a saved preference before the first paint, including on deep links.
+try {
+ if(localStorage.getItem('portfolio-theme')==='dark') document.documentElement.dataset.theme='dark';
+} catch {} // Storage may be disabled.
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samvrith Singh | Developer &amp; Cybersecurity Enthusiast</title>
+<link rel="preload" href="SpaceMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="SpaceMono-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="description" content="Samvrith Singh, computer science engineering student in Bengaluru. Explore accessible voice payments, security monitoring, frontend projects and industrial research.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23B5222B'/%3E%3Cpath d='M6 9l8 7-8 7M16 23h10' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Space Mono";src:url("SpaceMono-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Space Mono";src:url("SpaceMono-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{--mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:56px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.6 var(--mono);overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;justify-content:space-between;gap:16px;padding:16px max(5vw,calc((100vw - 1360px)/2));font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(var(--bg) 60%,transparent)}
+.nav nav{display:flex;gap:clamp(10px,2vw,28px);flex-wrap:wrap;justify-content:flex-end}
+.nav a{text-decoration:none;position:relative}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover::after{transform:scaleX(1)}
+.lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.red{color:var(--red)}
+section{position:relative;padding:clamp(80px,13vh,150px) max(5vw,calc((100vw - 1360px)/2))}
+h2{font-size:clamp(40px,7vw,104px);line-height:.92;letter-spacing:-.06em;margin:0;text-transform:uppercase}
+.draw{height:1px;background:var(--ink);transform-origin:left}
+@media (prefers-reduced-motion:no-preference){
+ .travel{transform:translateY(var(--lift,0px));opacity:var(--alpha,1)}
+ .draw{transform:scaleX(var(--trace,1))}
+ .travel:focus-within{opacity:1}
+}
+/* hero */
+.hero{padding:0}
+.pin{min-height:100svh;display:grid;grid-template-columns:7fr 5fr;align-items:center;gap:clamp(24px,4vw,64px);padding:72px max(5vw,calc((100vw - 1360px)/2)) 40px}
+.board{background:var(--case);border-radius:14px;padding:clamp(14px,2.2vw,32px);box-shadow:0 0 0 8px var(--rim),0 0 0 9px var(--line),0 30px 40px -26px rgba(32,32,32,.5)}
+.bar{display:flex;justify-content:space-between;color:var(--display);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-top:14px;opacity:.65}
+.rail i{will-change:transform}
+
+.rig{display:flex;flex-direction:column;gap:22px;max-width:520px}
+.crt{background:var(--case);border-radius:34px;padding:20px;box-shadow:inset 0 0 0 2px var(--bevel),0 0 0 8px var(--rim),0 0 0 9px var(--line)}
+.screen{position:relative;border-radius:22px / 26px;background:var(--screen);color:var(--display);padding:22px 22px 14px;min-height:260px;overflow:hidden;box-shadow:inset 0 0 50px #000}
+.screen::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(255,255,255,.045) 2px 3px)}
+.screen p{margin:0 0 6px;min-height:1.6em}
+.screen .big{font-size:clamp(22px,3.2vw,40px);line-height:1.05;font-weight:700;letter-spacing:-.04em;text-transform:uppercase}
+.cur{display:inline-block;width:.6em;height:1em;background:var(--red);vertical-align:-.15em;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+#wave{display:block;width:100%;height:60px;margin-top:10px}
+.ro{display:flex;justify-content:space-between;font-size:10px;opacity:.8;margin-top:4px}
+.btns{display:flex;gap:26px}
+.screw{display:grid;justify-items:center;gap:6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:none;border:0;padding:0}
+.screw i{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:700 22px/1 var(--mono);font-style:normal;transition:transform .5s cubic-bezier(.3,1.4,.4,1),background .2s}
+.screw:hover i{background:var(--hover)}.screw:active i{transform:scale(.92)}
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:start}
+.about h2{font-size:clamp(48px,9vw,140px)}
+.about p{max-width:46ch}
+dl{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 24px}
+dt,dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}
+dt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;padding-top:12px}
+/* projects */
+.inst{display:grid;grid-template-columns:minmax(160px,17%) 1.15fr 1fr;gap:4vw;margin-top:7vh;align-items:start}
+.knob svg{width:100%;display:block}
+#kn{transition:transform .7s cubic-bezier(.3,1.3,.4,1);transform-origin:100px 100px}
+.sel{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.sel button{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:none;transition:background .2s,color .2s}
+.sel button[aria-pressed=true]{background:var(--action);color:#fff;border-color:var(--action)}
+.prev{background:var(--case);border-radius:26px;padding:14px;box-shadow:0 0 0 8px var(--rim),0 0 0 9px var(--line)}
+.info h3{font-size:clamp(28px,3.4vw,48px);line-height:1;letter-spacing:-.05em;margin:6px 0 14px;text-transform:uppercase}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin:16px 0 0}
+.tags li{border:1px solid var(--ink);border-radius:20px;padding:1px 10px;font-size:11px}
+/* Capabilities */
+#skills h2{font-size:min(7vw,104px)}
+#path h2{font-size:min(5.65vw,86px)}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:46px 3vw;margin-top:clamp(42px,7vh,80px)}
+.spec{position:relative;padding-top:18px}
+.spec::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--ink);transform-origin:left}
+.spec h3{margin:0;font-size:clamp(17px,1.55vw,24px);line-height:1.3;letter-spacing:-.055em}
+.spec h3 span{display:flex;align-items:center;gap:10px;color:var(--red);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.spec h3 span::before{content:"";width:8px;height:8px;background:currentColor}
+.spec ul{list-style:none;margin:22px 0 0;padding:0}
+.spec li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--hairline);font-size:clamp(14px,1.05vw,16px)}
+.spec img,.spec svg{flex:none;width:20px;height:20px;opacity:.87}
+.spec svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){
+ .spec li:hover{color:var(--red);padding-left:5px;border-color:var(--red)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sc-ready .spec::before{transition:transform .75s cubic-bezier(.22,.7,.2,1) var(--delay)}
+ .sc-ready .spec h3{transition:opacity .45s var(--delay),transform .55s var(--delay)}
+ .sc-ready .spec li{--enter:calc(var(--delay) + var(--stagger,0ms));transition:opacity .45s var(--enter),transform .5s var(--enter),padding-left .2s,color .2s,border-color .2s}
+ .sc-ready .spec:not(.sc-in)::before{transform:scaleX(0)}
+ .sc-ready .spec:not(.sc-in) h3,.sc-ready ul:not(.sc-in) li{opacity:0;transform:translateY(12px)}
+}
+@media(max-width:1120px){.specs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6vw}.spec h3{font-size:21px}}
+@media(max-width:900px){#path h2,#skills h2{font-size:clamp(36px,7vw,64px)}}
+@media(max-width:860px){
+ .nav{display:grid;justify-content:stretch;gap:6px;padding:10px 4vw;font-size:10px;letter-spacing:.04em}
+ .nav nav{justify-content:space-between;gap:4px}
+ html{scroll-padding-top:80px}
+}
+@media(max-width:580px){
+ .specs{grid-template-columns:1fr;gap:36px}
+ .spec ul{margin-top:16px}
+ #skills h2{font-size:11.5vw}
+ #path h2{font-size:11vw}
+}
+@media(max-width:390px){
+ .nav nav{display:grid;grid-template-columns:repeat(3,1fr);row-gap:5px}
+ .nav nav a:nth-child(3n+2){text-align:center}
+ .nav nav a:nth-child(3n){text-align:right}
+ html{scroll-padding-top:92px}
+}
+/* timeline */
+.tl{position:relative;margin:8vh 0 0 0;padding-left:clamp(60px,10vw,140px)}
+.rail{position:absolute;left:24px;top:0;bottom:0;width:1px;background:var(--line)}
+.rail i{position:absolute;inset:0;background:var(--red);transform:scaleY(var(--p,0));transform-origin:top}
+.ms{position:relative;padding:0 0 38px}
+.ms::before{content:"";position:absolute;left:calc(-1*clamp(60px,10vw,140px) + 18px);top:6px;width:13px;height:13px;border-radius:50%;border:1px solid var(--ink);background:var(--bg);transition:background .4s,border-color .4s}
+.ms.on::before{background:var(--red);border-color:var(--red)}
+.ms .n{position:absolute;left:calc(-1*clamp(60px,10vw,140px) + 44px);top:2px;font-size:11px;opacity:.7}
+details{border-top:1px solid var(--line);max-width:640px}
+summary{cursor:pointer;list-style:none;padding:8px 0;display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:clamp(16px,2vw,22px);letter-spacing:-.03em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 8px;max-width:56ch}
+/* contact */
+.term{margin-top:7vh;background:var(--case);color:var(--display);border-radius:22px;padding:clamp(22px,4vw,52px);max-width:880px;box-shadow:0 0 0 8px var(--rim),0 0 0 9px var(--line);position:relative;overflow:hidden}
+.term::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(255,255,255,.04) 2px 3px)}
+.term a{display:grid;grid-template-columns:110px 1fr auto;gap:14px;padding:12px 0;border-top:1px solid #555;text-decoration:none;transition:padding .3s,color .3s}
+.term a:hover{padding-left:12px;color:#fff}.term a:hover em{color:var(--red)}
+.term em{font-style:normal;color:#e0555e}
+
+#path,#contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:6vw}#path>.lbl,#path>h2,#contact>.lbl,#contact>h2{grid-column:1}#path .tl,#contact .term{grid-column:2;grid-row:1/span 3;margin-top:0;align-self:start}
+footer{padding:30px max(5vw,calc((100vw - 1360px)/2)) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ink)}
+@media(max-width:900px){
+.pin{grid-template-columns:1fr;align-content:center;gap:22px;padding-top:70px}
+.board{padding:12px}#path,#contact{display:block}#path .tl,#contact .term{margin-top:6vh}
+.screen{min-height:190px;padding:16px}.rig{gap:14px}.btns{gap:16px}.screw i{width:38px;height:38px}
+.about,.inst{grid-template-columns:1fr}
+.inst{gap:28px}.knob{max-width:200px}.term a{grid-template-columns:80px 1fr}.term a span:last-child{display:none}
+}
+html{scroll-behavior:smooth}
+section:focus{outline:none}
+.nav{background:var(--bg);border-bottom:1px solid var(--hairline)}
+.nav>a{font-weight:bold}
+.nav>a:before,.ledger h3:before{content:"";display:inline-block;background:var(--red);width:9px;height:9px;margin-right:9px}
+.pin>* , .inst>*,.about>*{min-width:0}
+.board{padding:18px;color:var(--display);transform:translateY(calc(var(--sc-p,0)*44px))}
+.bar{margin:0 4px 14px;opacity:1}
+.bar span:first-child::first-letter,.echo,#prompt label,.term em{color:#ff777d}
+.shell{border-radius:14px;cursor:text;min-height:0;padding:clamp(14px,2vw,30px);font-size:clamp(13px,1.1vw,16px)}
+#history{height:12em;display:flex;flex-direction:column;justify-content:end;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+#history>div{flex:none;margin-bottom:10px}
+.motto{font-size:clamp(22px,3.4vw,52px);line-height:1.1;letter-spacing:-.075em;font-weight:bold}
+#prompt,#keys{display:flex;align-items:center;gap:8px}
+#prompt{border-top:1px solid #444;padding-top:10px}
+#cmd{min-width:0;flex:1;border:0;background:transparent;color:white;font:inherit;font-size:16px;caret-color:#ff777d}
+#prompt:focus-within{border-color:#ff777d}
+#prompt:not(:focus-within) label:after{content:"";display:inline-block;width:.65em;height:1.1em;background:#f45b64;margin-left:10px;vertical-align:middle;animation:bl 1s steps(2) infinite}
+#keys{margin-top:14px;flex-wrap:wrap;gap:6px}
+.board button{font-size:12px;flex:auto;padding:6px 7px;background:var(--key);border:1px solid var(--keyline);border-radius:5px;box-shadow:0 3px #101010;transition:transform .15s,background .2s}
+#prompt button{flex:none;width:40px;font-size:18px;padding:0}
+.board button:hover,.info a:hover,.sel button:hover{background:var(--action);color:white}
+.board button:active,#dial:active{transform:translateY(2px)}
+.board :focus-visible,.term :focus-visible{outline-color:#ff777d}
+.rig{transform:translateY(calc(var(--sc-p,0)*-20px))}
+h1{margin:10px 0}
+.paused .cur{animation:none}
+#dial{display:block;width:100%;border:none;background:none;padding:0}
+#dial:hover #kn circle:first-child{fill:var(--hover-knob)}
+#pv{display:flex;align-items:center;justify-content:center;gap:2%;aspect-ratio:1.36;color:var(--display);background:var(--screen);border-radius:14px;text-align:center}
+#pv a{min-width:0;flex:1}
+#pv.single{flex-direction:column;gap:0}
+#pv.single a{width:100%;min-height:0;display:grid;place-items:center}
+#pv.single img{height:100%;object-fit:contain;min-height:0}
+#pv.single button{padding:6px;font:inherit;font-size:11px;letter-spacing:.04em}
+#pv.single button{width:100%;border:0;background:none}
+#pv.single button:hover,#pv.single button:focus-visible{color:white;background:var(--action)}
+#pv img{display:block;width:100%;height:auto;border-radius:6px;transition:transform .25s}
+#pv img:hover{transform:scale(1.04)}
+.info a{display:inline-block;text-decoration:none;background:var(--ink);color:var(--bg);padding:9px 13px;margin:18px 8px 0 0}
+.ms .n{left:auto;right:calc(100% + 10px)}
+#records{display:grid;grid-template-columns:5fr 7fr;gap:6vw;border-block:1px solid}
+.ledger ul{list-style:none;padding:0}
+.ledger li{border-top:1px solid var(--line);padding:10px 0}
+.ledger small{display:block;color:var(--muted)}
+.ledger h3{margin:40px 0 12px;opacity:1}
+.ledger h3:first-child{margin-top:0}
+.ledger details{max-width:none}
+.term{overflow-wrap:anywhere;padding:clamp(16px,3vw,45px)}
+.term a{grid-template-columns:80px minmax(0,1fr) auto}
+.term a[download]{background:var(--action);color:white;padding:14px;margin-top:14px;font-weight:bold}
+.term a[download] em{color:white}
+.term a[download]:hover{background:var(--action-hover)}
+.term a:hover em{color:#ff9298}
+.term a[download]:hover em{color:white}
+
+.term a:focus-visible{outline-offset:0}
+@media(min-width:901px) and (max-width:1160px){
+ #keys{display:grid;grid-template-columns:repeat(4,1fr)}
+ #keys button:nth-child(5){grid-column:span 2}
+}
+@media(max-width:1120px){
+.inst{grid-template-columns:180px 1fr}
+.info{grid-column:2}
+.term a{grid-template-columns:1fr}
+.term a span:last-child{display:none}
+}
+@media(max-width:900px){
+.pin{gap:32px;grid-template-columns:minmax(0,620px);justify-content:center;padding-top:94px}
+.rig,.board{max-width:none}
+.board{transform:translateY(calc(var(--sc-p,0)*12px))}
+.rig{transform:translateY(calc(var(--sc-p,0)*-6px))}
+#records{display:block}
+.ledger{margin-top:40px}
+.term a{grid-template-columns:80px 1fr}
+.inst{grid-template-columns:160px 1fr}
+}
+@media(max-width:650px){
+section{padding:70px 6vw}
+.pin{padding:98px 6vw 34px;gap:26px}
+.board,.crt{padding:10px}
+.bar{font-size:9px;margin-bottom:8px}
+#history{height:11em}
+.motto{font-size:6.3vw}
+#keys{margin:8px 0 3px;gap:5px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#keys button:nth-child(5){grid-column:span 2}
+.board button{font-size:clamp(10px,2.9vw,12px);padding:7px 2px}
+#wave{height:40px}
+.screen{font-size:13px;padding:13px}
+.rig{gap:12px}
+.inst{grid-template-columns:minmax(0,1fr)}
+.info{grid-column:auto}
+.knob{display:flex;max-width:none;align-items:center;gap:6vw}
+#dial{width:38%}
+.sel{display:grid;grid-template-columns:repeat(2,1fr);margin:0}
+.term a{grid-template-columns:1fr;gap:3px}
+.tl{padding-left:44px}
+.rail{left:8px}
+.ms:before{left:-42px}
+.ms .n{right:calc(100% + 8px)}
+dl{gap:0 10px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.rv,.draw{opacity:1;transform:none}}
+</style>
+<link rel="stylesheet" href="assets/blueprint.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/workbench.css">
+<link rel="stylesheet" href="assets/architecture.css">
+</head>
+<body>
+<header class="nav"><a href="#top">Samvrith Singh</a>
+  <nav><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Capabilities</a><a href="#path">Experience</a><a href="#records">Notes</a><a href="#contact">Contact</a></nav>
+  <button id="commands-open" aria-haspopup="dialog" aria-label="Open command palette" aria-keyshortcuts="Control+k Meta+k"><span aria-hidden="true">&gt;_</span> <kbd>Ctrl K</kbd></button>
+  <button type="button" id="theme-switch" role="switch" aria-label="Dark mode" aria-checked="false">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+  </button>
+</header>
+<script>
+{
+ const root=document.documentElement, control=document.getElementById('theme-switch');
+ function applyTheme(dark){
+   root.dataset.theme=dark?'dark':'light';
+   control.setAttribute('aria-checked',String(dark));
+   control.title=dark?'Switch to light mode':'Switch to dark mode';
+ }
+ applyTheme(root.dataset.theme==='dark');
+ control.addEventListener('click',()=>{
+   applyTheme(root.dataset.theme!=='dark');
+   try { localStorage.setItem('portfolio-theme',root.dataset.theme) } catch {}
+ });
+ window.addEventListener('storage',event=>{
+   if(event.key==='portfolio-theme'||event.key===null)applyTheme(event.newValue==='dark');
+ });
+}
+</script>
+
+<section class="hero" id="top"><div class="pin">
+  <div class="board"><div class="bar"><span>● &nbsp; SS / Command terminal</span><span>TTY 01</span></div>
+    <div class="screen shell">
+      <div id="history" role="log" aria-label="Command output"></div>
+      <form id="prompt"><label for="cmd">~ $</label><input id="cmd" aria-label="Terminal command" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" enterkeyhint="go"><button aria-label="Run command">↵</button></form>
+    </div>
+    <div id="keys" aria-label="Command shortcuts"></div>
+  </div>
+  <div class="rig">
+    <div class="lbl">Monitor 02 &nbsp;·&nbsp; Bengaluru, IN</div>
+    <div class="crt"><div class="screen">
+      <p class="lbl" id="t0">&gt; sys.boot ... ok</p><h1 class="big" id="t1">Samvrith Singh</h1><p id="t2">Computer Science Engineer</p><p id="t3">Developer · Cybersecurity Enthusiast</p>
+      <svg id="wave" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><polyline id="wv" fill="none" stroke="#EAEAEA" stroke-width="1.2"/></svg>
+      <div class="ro"><span id="ro1">WAVE: SINE</span><span id="ro2">SPEED: 1X</span><span class="cur"></span></div>
+    </div></div>
+    <div class="btns">
+      <button class="screw" id="bPause" aria-pressed="false"><i>II</i>Pause</button>
+      <button class="screw" id="bSpeed"><i>+</i>Speed</button>
+      <button class="screw" id="bWave"><i>×</i>Wave</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="about" id="about">
+  <div><div class="lbl rv">About / Side A</div><h2 class="rv" style="--i:1;margin-top:18px"><span style="display:block;--i:0">Build.</span><span style="display:block;--i:1">Break.</span><span style="display:block;--i:2"><span class="red">Learn.</span></span></h2></div>
+  <div>
+    <div class="draw"></div>
+    <p class="rv" style="margin-top:22px;font-size:17px">I’m Samvrith, a B.Tech Computer Science and Engineering student pursuing Honors in Cybersecurity. I build interfaces that help people make decisions, from confirming a bill by voice to investigating a security alert.</p>
+    <p class="rv" style="--i:1">My work spans frontend development, security monitoring, AI-assisted applications and industrial research. I like finding the step that makes a task difficult and designing a clearer way through it.</p>
+    <dl class="rv" style="--i:2"><dt>Institution</dt><dd>CHRIST (Deemed to be University), Kengeri</dd><dt>Focus</dt><dd>Cybersecurity &amp; frontend development</dd><dt>Base</dt><dd>Bengaluru, India</dd></dl>
+  </div>
+</section>
+
+<section id="work">
+  <div class="lbl rv">Selected work / Instrument</div><h2 class="rv" style="--i:1;margin-top:14px"><span style="display:block;--i:0">Projects.</span></h2>
+  <div class="inst">
+    <div class="knob rv">
+      <button id="dial" aria-label="Select next project"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1"/><g id="ticks"></g><g id="kn"><circle cx="100" cy="100" r="62" fill="var(--case)"/><circle cx="100" cy="100" r="54" fill="none" stroke="var(--bevel)"/><rect x="97" y="48" width="6" height="30" rx="2" fill="var(--display)"/></g></svg></button>
+      <div class="positions">
+        <div class="sel" id="sel"></div>
+        <div class="steps"><button id="back-track" aria-label="Previous project">← Prev</button><button id="next-track" aria-label="Next project">Next →</button></div>
+      </div>
+    </div>
+    <div class="prev rv" style="--i:1"><div id="pv"></div></div>
+    <div class="info rv" style="--i:2" id="info" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="skills" style="border-top:1px solid var(--ink)">
+  <div class="lbl rv">Technical specifications</div>
+  <h2 class="rv" style="margin-top:14px"><span style="display:block">Capabilities.</span></h2>
+  <!-- Monochrome technology marks from Simple Icons (simpleicons.org). -->
+  <div class="specs">
+    <article class="spec" data-sc-in style="--delay:0ms">
+      <h3><span>Module 01</span>Programming</h3>
+      <ul data-sc-in data-sc-stagger="45">
+        <li><img src="assets/icons/c.svg" alt="">C</li>
+        <li><img src="assets/icons/openjdk.svg" alt="">Java</li>
+        <li><img src="assets/icons/python.svg" alt="">Python</li>
+        <li><img src="assets/icons/html5.svg" alt="">HTML</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5a8 3 0 1 0 16 0a8 3 0 1 0-16 0v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>SQL</li>
+      </ul>
+    </article>
+    <article class="spec" data-sc-in style="--delay:55ms">
+      <h3><span>Module 02</span>Web Technologies</h3>
+      <ul data-sc-in data-sc-stagger="45">
+        <li><img src="assets/icons/javascript.svg" alt="">JavaScript</li>
+        <li><img src="assets/icons/typescript.svg" alt="">TypeScript</li>
+        <li><img src="assets/icons/react.svg" alt="">React</li>
+        <li><img src="assets/icons/angular.svg" alt="">Angular</li>
+        <li><img src="assets/icons/tailwindcss.svg" alt="">Tailwind CSS</li>
+        <li><img src="assets/icons/sass.svg" alt="">SCSS</li>
+      </ul>
+    </article>
+    <article class="spec" data-sc-in style="--delay:110ms">
+      <h3><span>Module 03</span>Tools &amp; Domains</h3>
+      <ul data-sc-in data-sc-stagger="45">
+        <li><img src="assets/icons/git.svg" alt="">Git</li>
+        <li><img src="assets/icons/github.svg" alt="">GitHub</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M10 9v11"/></svg>UI/UX Design</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v6H9zM12 9v4M5 16v-3h14v3M2 16h6v5H2zM16 16h6v5h-6z"/></svg>Networking</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></svg>Cybersecurity</li>
+        <li><img src="assets/icons/kalilinux.svg" alt="">Kali Linux</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6M10 7v6"/></svg>Autopsy</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 14l3-10h12l3 10v6H3zM3 14h18M6 17h1m3 0h1"/></svg>FTK Imager</li>
+      </ul>
+    </article>
+    <article class="spec" data-sc-in style="--delay:165ms">
+      <h3><span>Module 04</span>Professional Skills</h3>
+      <ul data-sc-in data-sc-stagger="45">
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h6"/></svg>Communication</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 1 1 6 0h5v6a3 3 0 1 0 0 6v5h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6z"/></svg>Problem-Solving</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 20v-2q0-4 6-4t6 4v2M16 5q6 3 0 6M17 14q5 1 5 6"/></svg>Collaboration</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V3q4-2 8 0t7 0v11q-3 2-7 0t-8 0"/></svg>Leadership</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg>Adaptability</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M3 6h18M6 6l-4 9q4 4 8 0zM18 6l-4 9q4 4 8 0z"/></svg>Conflict Resolution</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="path" style="border-top:1px solid var(--ink)">
+  <div class="lbl rv">Experience &amp; education / Timeline</div><h2 class="rv" style="--i:1;margin-top:14px"><span style="display:block;--i:0">Experience.</span></h2>
+  <div class="tl" id="tl"><div class="rail"><i id="rail"></i></div>
+    <div class="ms"><span class="n">M1</span><details open><summary>Bosch Limited · Bidadi Plant</summary><p class="red">20 April 2026 – 19 May 2026</p><p>Research Intern</p><p>Precision Barrel Manufacturing and Proposed Automated Fiber Laser Traceability System</p><p>I studied precision machining of CRDI diesel-injector barrels and the challenges of permanently identifying each component. I proposed a non-contact fibre-laser marking and automated identification system.</p><p>I assessed components, feasibility, cycle time and indicative costs, then documented and presented the conceptual design.</p></details></div>
+    <div class="ms"><span class="n">M2</span><details open><summary>CHRIST (Deemed to be University), Kengeri</summary><p class="red">2024–2028</p><p>B.Tech Computer Science and Engineering</p><p>Honors in Cybersecurity · CGPA 8.01/10</p></details></div>
+    <div class="ms"><span class="n">M3</span><details><summary>Jain (Deemed to be University), Jayanagar</summary><p class="red">2024</p><p>Grade XII · PCME · 82%</p></details></div>
+    <div class="ms"><span class="n">M4</span><details><summary>Christ School ICSE</summary><p class="red">2022</p><p>Grade X · 87%</p></details></div>
+  </div>
+</section>
+
+<section id="records">
+  <h2 class="rv"><span style="display:block;--i:0">Field</span><span style="display:block;--i:1">notes<span class="red">.</span></span></h2>
+  <div class="ledger">
+    <h3 class="lbl">A / Hackathons &amp; achievements</h3>
+    <details open><summary><span>India Runs on Voice — <span class="red">Top 500 Finalist</span></span></summary>
+      <p>Scaler × Wispr Flow · <time datetime="2026-12-13">13 December 2026</time></p>
+      <p>I was shortlisted among the Top 500 finalists at the India Runs on Voice Grand Finale, receiving recognition for creativity, innovation and ideas in voice technology.</p>
+      <p><a href="Recognition-certificate-Samvrith-Singh(1).pdf" target="_blank" rel="noopener">View Certificate ↗</a></p></details>
+    <details open><summary>Smart India Hackathon 2026 · SAMUDRA</summary>
+      <p class="red">Team Tech Innov8 · SIH26143 / NTRO</p>
+      <p>Our proposal for oil-spill detection, vessel attribution and marine-impact assessment cleared the internal college selection round. I contributed research, problem analysis, documentation and presentations.</p></details>
+    <details><summary>HENNGE Backend Recursion Challenge</summary><p>Completed a Python coding challenge focused on recursion in November 2026.</p></details>
+    <details><summary>GUVI × HCL Hackathon</summary><p>Collaborated on and pitched an API-based solution for real-time scam detection.</p></details>
+    <h3 class="lbl">B / Certifications</h3>
+    <ul>
+      <li>AWS Academy Graduate · Cloud Foundations <small>August 2026</small></li>
+      <li>Software Engineering <small>Infosys Springboard · August 2026</small></li>
+      <li>Advanced JavaScript Frameworks (Angular/React) <small>L&amp;T EduTech</small></li>
+      <li>Frontend UI/UX Developer <small>L&amp;T Technology Services</small></li>
+      <li>Network Fundamentals <small>Infosys Springboard</small></li>
+    </ul>
+    <h3 class="lbl">C / Leadership &amp; activities</h3>
+    <details open><summary>Magnovite · Technical Event Volunteer</summary><p>Helped redesign and coordinate Enigma, the CSE department’s flagship technical event.</p></details>
+    <details open><summary>Football</summary><p>Represented Karnataka in South Zone district-level competitions and played in university-level tournaments.</p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="lbl rv">Contact / Comms terminal</div><h2 class="rv" style="--i:1;margin-top:14px"><span style="display:block;--i:0">Get in</span><span style="display:block;--i:1">touch<span class="red">.</span></span></h2>
+  <div class="term">
+    <div class="rv" style="--i:0;margin-bottom:14px"><em>samvrith@portfolio</em>:~$ connect --all <span class="cur"></span></div>
+    <a class="rv" style="--i:1" href="mailto:samvrithv@gmail.com"><em>email</em><span>samvrithv@gmail.com</span><span>↗</span></a>
+    <a class="rv" style="--i:2" href="https://github.com/samvrith66" target="_blank" rel="noopener"><em>github</em><span>github.com/samvrith66</span><span>↗</span></a>
+    <a class="rv" style="--i:3" href="https://www.linkedin.com/in/samvrith-singh-b0ba79315/" target="_blank" rel="noopener"><em>linkedin</em><span>in/samvrith-singh</span><span>↗</span></a>
+    <a class="rv" style="--i:4" href="Samvrith_resume.pdf" download><em>↓ PDF</em><span>Download résumé</span><span>↓</span></a>
+  </div>
+</section>
+<footer class="lbl"><span>Samvrith Singh</span><span>Computer science engineer · Developer · Cybersecurity enthusiast</span></footer>
+
+<aside id="scale" aria-label="Page position">
+  <span id="position"></span>
+  <div id="marks"><i aria-hidden="true"></i></div>
+  <span id="section-name"></span>
+</aside>
+<dialog id="palette" aria-labelledby="command-title">
+  <div class="tool-head"><strong id="command-title">Command palette</strong><button data-close aria-label="Close command palette">Esc ×</button></div>
+  <label class="query"><span aria-hidden="true">&gt;</span>
+    <input id="search" type="text" role="combobox" aria-label="Search commands" aria-controls="results" aria-expanded="true" aria-autocomplete="list" placeholder="Search commands or projects" autocomplete="off" spellcheck="false" autofocus>
+  </label>
+  <div id="results" role="listbox" aria-label="Commands"></div>
+  <div class="key-guide">↑ ↓ Select &nbsp; ↵ Run &nbsp; Esc Close</div>
+</dialog>
+<dialog id="inspection" aria-labelledby="inspect-title">
+  <div class="tool-head"><strong id="inspect-title"></strong><button data-close autofocus>Close ×</button></div>
+  <div class="inspect-tabs" role="tablist" aria-label="Project views">
+    <button id="summary-tab" role="tab" aria-selected="true" aria-controls="summary-panel">Overview &amp; screenshots</button>
+    <button id="system-tab" role="tab" aria-selected="false" aria-controls="system-panel" tabindex="-1">Architecture</button>
+  </div>
+  <div class="inspection-body" id="summary-panel" role="tabpanel" aria-labelledby="summary-tab">
+    <div class="figures">
+      <div id="viewport" tabindex="0" aria-label="Screenshot. Scroll to pan when zoomed"><img id="figure" alt=""></div>
+      <div class="figure-tools">
+        <div id="paging"><button aria-label="Previous screenshot">←</button><button aria-label="Next screenshot">→</button></div>
+        <button id="zoom-out" aria-label="Zoom out">−</button>
+        <button id="fit" aria-label="Reset zoom">100%</button>
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <div id="caption" aria-live="polite"></div>
+    </div>
+    <div id="report"></div>
+  </div>
+  <div id="system-panel" role="tabpanel" aria-labelledby="system-tab" hidden>
+    <div class="schema-heading">
+      <div><span id="drawing-id"></span><h3 id="scenario"></h3></div>
+      <div class="schema-zoom">
+        <button aria-label="Zoom out diagram">−</button><button aria-label="Fit diagram">100%</button><button aria-label="Zoom in diagram">+</button>
+      </div>
+    </div>
+    <div class="schema-layout">
+      <div id="drawing-window" tabindex="0" aria-label="Architecture diagram. Select a component for details.">
+        <div id="drawing"><svg aria-hidden="true"></svg></div>
+      </div>
+      <div class="schema-notes">
+        <div class="trace-controls">
+          <button id="trace-run">▶ Trace Data Flow</button>
+          <button id="trace-replay">↻ Replay</button>
+          <button id="trace-reset">Reset</button>
+        </div>
+        <p class="trace-notice">Illustrative simulation only. No live requests.</p>
+        <div id="readout" role="status" aria-atomic="true"></div>
+        <p id="scope"></p>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script src="assets/scrollcraft-flow.js"></script>
+<script src="assets/blueprint.js"></script>
+<script src="assets/architecture.js"></script>
+<script src="assets/workbench.js"></script>
+<script>
+const $=s=>document.querySelector(s),R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Command terminal */
+const input=$('#cmd'),log=$('#history');
+const routes={whoami:'about',skills:'skills',projects:'work',experience:'path',contact:'contact'};
+const commands=['help',...Object.keys(routes),'clear'];
+const answers={
+ help:'Type a command or press a key below.\n'+commands.join(' · '),
+ whoami:'Samvrith Singh / Bengaluru, India',
+ skills:'Opening capabilities…',
+ get projects(){return P.map(p=>p.n).join(' · ')},
+ experience:'Research Intern / Bosch Limited',
+ contact:'samvrithv@gmail.com'
+};
+let intro;
+function printLine(value,style=''){
+ const line=document.createElement('div');
+ line.className=style;
+ line.textContent=value;
+ log.append(line);
+ if(log.children.length>6)log.firstChild.remove();
+ return line;
+}
+function run(value){
+ clearInterval(intro);
+ if(typed<15)welcome();
+ const typedCommand=value.toLowerCase().trim()||'help';
+ const cmd=typedCommand==='capabilities'?'skills':typedCommand;
+ input.value='';
+ stopMatrix();
+ if(cmd==='clear'){log.replaceChildren();input.focus({preventScroll:true});return}
+ printLine('~ $ '+typedCommand,'echo');
+ printLine(commands.includes(cmd)?answers[cmd]:hiddenCommand(cmd));
+ if(Object.hasOwn(routes,cmd)){
+   const section=document.getElementById(routes[cmd]);
+   section.tabIndex=-1;
+   section.focus({preventScroll:true});
+   location.hash=section.id;
+   section.scrollIntoView();
+ }
+}
+$('#prompt').onsubmit=event=>{event.preventDefault();run(input.value)};
+commands.forEach(cmd=>{
+ const key=document.createElement('button');
+ key.textContent=cmd;
+ key.onclick=()=>run(cmd);
+ $('#keys').append(key);
+});
+const boot=printLine('~ $ ','echo');
+// Reserve the output while the CRT powers on so the command stays in place.
+const greeting=[
+ printLine('Build. Break. Learn.','motto'),
+ printLine('Welcome to my portfolio. Type help to start.')
+];
+greeting.forEach(line=>line.style.visibility='hidden');
+let typed=0;
+function welcome(){
+ clearInterval(intro);
+ typed=15;
+ boot.textContent='~ $ cat welcome.txt';
+ greeting.forEach(line=>line.style.visibility='visible');
+}
+if(R)welcome();
+else intro=setInterval(()=>{
+ boot.textContent='~ $ '+'cat welcome.txt'.slice(0,++typed);
+ if(typed===15)welcome();
+},55);
+input.onfocus=()=>{if(typed<15&&!R&&boot.isConnected)welcome()};
+$('.shell').onclick=e=>{if(e.target.closest('button')===null&&!getSelection().toString())input.focus({preventScroll:true})};
+/* Scope controls */
+const modes=['SINE','PULSE','SQUARE','NOISE'];
+let speed=1,mode=0,paused=R,phase=0,last=0;
+function showPlayback(){
+ $('#bPause').innerHTML=paused?'<i>▶</i>Play':'<i>II</i>Pause';
+ $('#bPause').setAttribute('aria-pressed',paused);
+ $('.rig').classList.toggle('paused',paused);
+}
+showPlayback();
+$('#bPause').onclick=()=>{paused=!paused;showPlayback();startWave()};
+$('#bSpeed').onclick=()=>{speed=speed%3+1;$('#ro2').textContent='SPEED: '+speed+'X'};
+$('#bWave').onclick=()=>{mode=(mode+1)%4;$('#ro1').textContent='WAVE: '+modes[mode];wave(phase)};
+/* waveform */
+function wave(t){let p=[];for(let x=0;x<=400;x+=5){const u=x/400*6.283*3+t;let y=0;
+ if(mode==0)y=Math.sin(u)*14+Math.sin(u*2.3)*6;
+ else if(mode==1){const ph=((x/400*3+t/6.283)%1);y=ph<.08?-26:ph<.14?20:Math.sin(u*4)*2}
+ else if(mode==2)y=Math.sin(u)>0?14:-14;
+ else y=(Math.sin(x*12.9898+t*3)*43758.5453%1)*22;
+ p.push(x+','+(30+y).toFixed(1))}$('#wv').setAttribute('points',p.join(' '))}
+/* project instrument */
+const P=[
+ {n:'BolPay',category:'FinTech · Voice AI · Accessibility',role:'Team Contributor',
+ d:'A multilingual, voice-first prototype for older adults in India. Spoken bill payments include explicit confirmation, scam checks, device authentication and family-assisted approvals.',
+ t:['React Native','Expo','TypeScript','Node.js','PostgreSQL','Sarvam AI','Gemini'],repo:'Prash-2402/BolPay',demo:'https://bolpay-072y.onrender.com',
+ shots:[['language.jpg','Language selection'],['home.jpg','Voice payment home'],['pay.jpg','High bill confirmation']]},
+ {n:'Mini-SIEM',category:'Cybersecurity · Security Operations',role:'Frontend Development and REST API Integration',
+ d:'A SOC dashboard for analysing logs, reviewing severity-based alerts and tracking incidents. Brute-force and port-scan simulations exercise rule-based threat detection.',
+ t:['React','TypeScript','Flask','SQLite','Python','Tailwind CSS'],repo:'samvrith66/mini-siem',
+ gallery:[
+   ['assets/projects/mini-siem-preview.png','Overview · Sample data','Security events, attack types, alert severity and open incidents'],
+   ['assets/projects/mini-siem-logs.png','Log Explorer · Sample data','Timestamped security events with IP addresses, severity and details']
+ ]},
+ {n:'KaamSetu',category:'AI · Employment · Social Impact',role:'Team Contributor',
+ d:'A multilingual employment platform for India’s informal workers. Workers can sign up by voice, discover nearby jobs, understand their match scores and receive spoken alerts through Telegram and conversational AI.',
+ t:['Next.js','TypeScript','AWS','Amazon Bedrock','ElevenLabs','React','Tailwind CSS'],repo:'Krishna-cpp/kaamsetu',demo:'https://main.d1ro3ffmsok6d8.amplifyapp.com',
+ gallery:[['assets/projects/kaamsetu-home.png','Home'],['assets/projects/kaamsetu-hire.png','Hiring']]},
+ {n:'MindMom AI',category:'Healthcare · AI · Frontend Development',role:'Frontend and UI/UX Development · Responsive layouts, animations and dashboards',
+ d:'A maternal mental wellness platform designed to support early identification of postpartum depression through AI-assisted interactions and role-based dashboards for mothers, doctors, ASHA workers, trusted family members and administrators.',
+ t:['Next.js','React','TypeScript','Tailwind CSS','Three.js','Zustand'],repo:'samvrith66/mindmom-ai',shots:[['mindmom.png','Mother dashboard']]}];
+let cur=0;const sel=$('#sel'),info=$('#info');
+$('#ticks').innerHTML=Array.from({length:25},(_,i)=>
+ `<path transform="rotate(${i*10-120} 100 100)" d="M100 10v${i%8?6:16}" stroke="currentColor" stroke-width="${i%8?1:4}"/>`).join('');
+P.forEach((p,i)=>{const b=document.createElement('button');b.textContent='0'+(i+1);b.setAttribute('aria-label','Project '+(i+1)+': '+p.n);b.onclick=()=>go(i);sel.appendChild(b)});
+function go(i){
+ const changed=i!==cur;
+ cur=i;
+ const project=P[i];
+ [...$('#ticks').children].forEach((tick,k)=>tick.classList.toggle('selected',k===i*8));
+ $('#dial').setAttribute('aria-label',project.n+'. Select next project');
+ $('#kn').style.transform='rotate('+(-120+i*80)+'deg)';
+ [...sel.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ const link=(url,label)=>url?'<a target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>':'';
+ info.innerHTML=`<div class="lbl">Track 0${i+1} / ${project.category}</div><h3>${project.n}</h3>
+ <p>${project.d}</p><p><strong class="red">Role / </strong>${project.role}</p>
+ <ul class="tags">${project.t.map(x=>'<li>'+x+'</li>').join('')}</ul>
+ <button id="inspect-open" aria-haspopup="dialog">Inspect project ↗</button>
+ ${link(project.repo&&'https://github.com/'+project.repo,'GitHub')}${link(project.demo,'Live demo')}`;
+ showPreview(project);
+ if(changed&&!motion.matches){
+   [$('#pv'),info].forEach((el,k)=>el.animate([{opacity:.32,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:280,delay:45*k,easing:'ease-out'}));
+ }
+ scheduleMeasure();
+}
+function showPreview(project){
+ const preview=$('#pv');
+ preview.replaceChildren();
+ preview.classList.toggle('single',!project.shots);
+ function shot([src,label,alt=label]){
+   const link=document.createElement('a'),img=new Image();
+   link.href=src;
+   link.target='_blank';
+   link.rel='noopener';
+   img.alt=project.n+' · '+alt;
+   img.loading='lazy';
+   img.decoding='async';
+   img.src=src;
+   link.append(img);
+   return link;
+ }
+ if(project.gallery){
+   let index=0;
+   const next=document.createElement('button');
+   const render=()=>{
+     const item=project.gallery[index];
+     next.textContent=(index+1)+' / '+project.gallery.length+' · '+item[1]+'   →';
+     next.setAttribute('aria-label',item[1]+' screenshot. View next '+project.n+' screenshot');
+     if(next.isConnected)preview.firstElementChild.replaceWith(shot(item));
+     else preview.append(shot(item),next);
+   };
+   next.onclick=()=>{index=(index+1)%project.gallery.length;render()};
+   render();
+ }else preview.append(...project.shots.map(shot));
+}
+$('#dial').onclick=$('#next-track').onclick=()=>go((cur+1)%P.length);
+$('#back-track').onclick=()=>go((cur+P.length-1)%P.length);
+$('.knob').onkeydown=e=>{
+ if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+ e.preventDefault();
+ go(e.key==='Home'?0:e.key==='End'?P.length-1:(cur+(e.key==='ArrowRight'?1:P.length-1))%P.length);
+ sel.children[cur].focus({preventScroll:true});
+};
+/* Measure untransformed layout only when content or viewport changes. */
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const pin=$('.pin'),rail=$('#rail'),timeline=$('#tl');
+const layers=[...document.querySelectorAll('.rv:not(h2),h2>span,.draw,.ms,.ledger>h3,.ledger details,.ledger li')].map(el=>{
+ const line=el.parentElement.tagName==='H2';
+ const rule=el.classList.contains('draw');
+ if(!rule)el.classList.add('travel');
+ const drift=el.matches('.prev')?-.19:el.matches('.knob') ? .13 : line ? .1 : 0;
+ return {el,drift,rule,order:Number(el.style.getPropertyValue('--i')),
+   depth:line?1:el.matches('.prev')?1.25:el.matches('.knob') ? .7 : .4};
+});
+const milestones=layers.filter(({el})=>el.matches('.ms'));
+let height,limit,timelineTop,timelineHeight,dirty=true,pending=false;
+function layoutTop(el){
+ let top=0;
+ for(;el;el=el.offsetParent)top+=el.offsetTop;
+ return top;
+}
+function measure(){
+ height=innerHeight;
+ limit=document.documentElement.scrollHeight-height;
+ blueprint.measure();
+ measureScale();
+ timelineTop=layoutTop(timeline);
+ timelineHeight=timeline.offsetHeight;
+ for(const layer of layers){
+   layer.top=layoutTop(layer.el);
+   layer.bottom=layer.top+layer.el.offsetHeight;
+   layer.last=null;
+ }
+ dirty=false;
+}
+const clamp=n=>Math.max(0,Math.min(1,n));
+function ease(n){const t=clamp(n);return t*t*(3-2*t)}
+function progress(){
+ pending=false;
+ if(dirty)measure();
+ const y=Math.max(0,scrollY),cursor=y+height*.6;
+ blueprint.paint(y,height,limit,motion.matches);
+ updateScale(y);
+ const distance=Math.min(58,height*.07,innerWidth*.07);
+ pin.style.setProperty('--sc-p',motion.matches?0:ease(y/height));
+ rail.style.transform='scaleY('+clamp((cursor-timelineTop)/timelineHeight)+')';
+ for(const point of milestones)point.el.classList.toggle('on',cursor>point.top);
+ if(motion.matches)return;
+ for(const layer of layers){
+   const {el,top,bottom,order,depth,drift,rule}=layer;
+   // Stagger by scroll distance. The last rows finish even on tall displays.
+   const start=top-height+order*height*.026;
+   const end=Math.min(limit,start+height*(rule ? .46 : .32));
+   const enter=end<=start?1:ease((y-start)/(end-start));
+   const exit=ease((y+height*.25-bottom)/(height*.25));
+   const travel=drift*(2*ease((y+height-top)/(height+bottom-top))-1);
+   const state=enter-exit+travel;
+   if(layer.last===state)continue;
+   layer.last=state;
+   if(rule){el.style.setProperty('--trace',enter);continue}
+   el.style.setProperty('--alpha',(.16+.84*enter-.28*exit).toFixed(3));
+   el.style.setProperty('--lift',((1-enter-.45*exit+travel)*depth*distance).toFixed(2)+'px');
+ }
+}
+function scheduleProgress(){
+ if(!pending){pending=true;requestAnimationFrame(progress)}
+}
+function scheduleMeasure(){dirty=true;scheduleProgress()}
+addEventListener('scroll',scheduleProgress,{passive:true});
+addEventListener('resize',scheduleMeasure);
+document.addEventListener('toggle',scheduleMeasure,true);
+new ResizeObserver(scheduleMeasure).observe(document.body);
+motion.addEventListener('change',()=>{
+ paused=motion.matches;
+ showPlayback();
+ startWave();
+ scheduleMeasure();
+});
+const {measureScale,updateScale,hiddenCommand,stopMatrix}=setupWorkbench();
+go(0);
+scheduleMeasure();
+let visible=false,frame=0;
+function startWave(){
+ if(visible&&!paused&&!frame&&!document.hidden)frame=requestAnimationFrame(tick);
+}
+document.addEventListener('visibilitychange',startWave);
+function tick(t){
+ frame=0;
+ if(!visible||paused)return;
+ if(t-last>=33){phase+=Math.min(50,t-last)*speed/700;last=t;wave(phase)}
+ startWave();
+}
+wave(0);
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;startWave()}).observe($('#wave'));
+</script>
+</body>
+</html>

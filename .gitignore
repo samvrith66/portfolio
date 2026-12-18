@@ -1,0 +1,16 @@
+/Samvrith_Singh_Resume (1).pdf
+/.playwright-mcp/
+/test-results/
+/playwright-report/
+/node_modules/
+/.vercel/
+/private/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db

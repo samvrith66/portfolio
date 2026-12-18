@@ -1,0 +1,93 @@
+/* Inspection drawings share the hardware palette and the original modal. */
+#inspection [hidden]{display:none}
+.inspect-tabs{display:flex;border-bottom:1px solid var(--line);padding-inline:clamp(12px,2.8vw,42px);gap:22px}
+#inspection .inspect-tabs button{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);font-size:13px;padding:12px 0 10px}
+#inspection .inspect-tabs button:is(:hover,[aria-selected=true]){color:var(--ink);border-color:var(--red)}
+#system-panel{padding:clamp(16px,2.8vw,42px);padding-top:20px}
+.schema-heading,.schema-zoom,.trace-controls,.component span{display:flex;align-items:center}
+.schema-heading,.component span{justify-content:space-between}
+.schema-heading{margin-bottom:18px;gap:8px}
+.schema-heading h3{font-size:clamp(17px,2vw,28px);letter-spacing:-.045em;line-height:1.2;margin:5px 0 0}
+#drawing-id,#readout small,.component small{color:var(--red);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:bold}
+.schema-zoom,.trace-controls{gap:5px}
+.schema-zoom button{font-size:14px;min-width:36px;padding:6px}
+.schema-layout{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(265px,1fr);gap:clamp(16px,2.4vw,38px)}
+#drawing-window{
+ min-width:0;align-self:start;overflow:auto;overscroll-behavior:contain;max-height:min(59dvh,570px);
+ border:1px solid var(--line);background-image:linear-gradient(var(--fine-grid) 1px,transparent 1px),linear-gradient(90deg,var(--fine-grid) 1px,transparent 1px);
+ background-size:18px 18px
+}
+#drawing{
+ position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(7.7em,auto);
+ font-size:calc(clamp(12px,1.04vw,15px)*var(--magnify));gap:3em 7%;padding:2em 3.6%;
+}
+#drawing.compact{grid-template-columns:repeat(2,minmax(0,1fr));font-size:calc(12px*var(--magnify));padding:1.1em 3%;gap:2.1em 9%;grid-auto-rows:minmax(6.5em,auto)}
+#drawing>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wire-group path{fill:none;stroke:var(--muted);stroke-width:1.25}
+.wire-group.faint{opacity:.36}
+.wire-group.lit path{stroke:var(--red);stroke-width:1.7}
+.wire-group circle{fill:var(--red);offset-distance:50%;opacity:.5}
+.wire-group.lit circle{opacity:1}
+#drawing .component{
+ display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:.26em;
+ min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-align:left;
+ padding:.7em .85em;line-height:1.28;font-size:1em;overflow-wrap:anywhere;
+ box-shadow:inset 0 2px var(--hairline)
+}
+.component span{margin-bottom:auto}
+.component small{color:var(--muted);font-size:.8em}
+.component svg{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.component b{letter-spacing:-.035em;font-size:1.08em}
+.component em{font-size:.85em;font-style:normal;color:var(--muted)}
+#drawing .component.neighbor{border-color:var(--red);box-shadow:inset 0 2px var(--red)}
+#drawing .component.neighbor svg{color:var(--red)}
+#drawing .component.hot{color:var(--bg);background:var(--ink);border-color:var(--ink);box-shadow:inset 4px 0 var(--action)}
+#drawing .hot :is(em,small){color:inherit}
+#drawing .component:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.trace-controls{flex-wrap:wrap}
+.trace-controls button{font-size:12px;flex:auto;padding:9px 7px}
+#trace-run{background:var(--action);border-color:var(--action);color:white;flex-basis:100%;font-weight:bold;font-size:14px}
+#trace-run:hover{background:var(--action-hover)}
+#system-panel p{margin:10px 0}
+.trace-notice,#scope{font-size:12px;color:var(--muted)}
+#readout{border-block:1px solid var(--line);padding:16px 0 7px;margin-top:16px;min-height:210px}
+#readout h4{margin:6px 0;font-size:19px;letter-spacing:-.045em}
+#readout strong{font-size:12px;color:var(--red)}
+#readout p{font-size:13px;line-height:1.6}
+@media(max-width:940px){
+ .schema-layout{grid-template-columns:1fr;gap:12px}
+ #drawing-window{max-height:48dvh}
+ .trace-controls{flex-wrap:nowrap}
+ #trace-run{flex-basis:auto;font-size:12px}
+ #readout{min-height:0;margin-top:8px;padding-top:9px}
+ #readout h4{font-size:17px;line-height:1.3}
+ #readout p{margin-top:5px}
+}
+@media(max-width:540px){
+ .inspect-tabs{gap:14px}
+ #inspection .inspect-tabs button{font-size:clamp(10px,3vw,12px)}
+ #system-panel{padding:12px}
+ .schema-heading{margin-bottom:10px}
+ #drawing-id{font-size:9px;letter-spacing:.02em}
+ .schema-heading h3{font-size:15px}
+ .schema-zoom{gap:2px}
+ .schema-zoom button{min-width:29px;padding:6px 3px;font-size:12px}
+ #drawing .component{padding:.5em}
+ .component b{font-size:1em}
+ .component em{font-size:.8em}
+ #drawing-window{max-height:41dvh}
+ .trace-controls button,#trace-run{padding:9px 3px;font-size:clamp(10px,3vw,12px)}
+ #system-panel .trace-notice{font-size:10px;margin:6px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #system-panel:not([hidden]){animation:engage .22s ease-out}
+ .wire-group{transition:opacity .2s}
+ .wire-group circle{animation:packet 3.4s infinite linear}
+ .wire-group:nth-child(odd) circle{animation-delay:-1.7s}
+ .wire-group.lit circle{animation:transfer 1.5s linear infinite}
+ .wire-group.reverse circle{animation-direction:reverse}
+ .paused-trace .wire-group circle{animation-play-state:paused}
+ .wire-group.faint circle{visibility:hidden;animation-play-state:paused}
+}
+@keyframes packet{from{offset-distance:8%}to{offset-distance:89%}}
+@keyframes transfer{from{offset-distance:7%}to{offset-distance:90%}}
